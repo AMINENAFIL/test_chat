@@ -1,5 +1,6 @@
 """Entry point for the CSV Data Reader project."""
 from pathlib import Path
+import pandas as pd
 
 from src.data_loader import load_csv
 from src.data_cleaning import clean_data, show_data_quality
@@ -29,5 +30,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    import pandas as pd
     main()
