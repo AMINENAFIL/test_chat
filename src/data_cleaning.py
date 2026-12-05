@@ -12,15 +12,13 @@ def show_data_quality(df: pd.DataFrame) -> None:
 
 def clean_data(df: pd.DataFrame) -> pd.DataFrame:
     """Return a cleaned copy without modifying the original DataFrame."""
-    cleaned = df.copy()
-    cleaned = cleaned.drop_duplicates()
+    cleaned = df.copy().drop_duplicates()
 
     for column in cleaned.columns:
         if cleaned[column].isna().sum() == 0:
             continue
         if pd.api.types.is_numeric_dtype(cleaned[column]):
-            median = cleaned[column].median()
-            cleaned[column] = cleaned[column].fillna(median)
+            cleaned[column] = cleaned[column].fillna(cleaned[column].median())
         else:
             modes = cleaned[column].mode(dropna=True)
             replacement = modes.iloc[0] if not modes.empty else ""
