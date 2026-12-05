@@ -4,7 +4,7 @@ import pandas as pd
 
 def show_data_quality(df: pd.DataFrame) -> None:
     """Print missing values and duplicate-row counts."""
-    print("\\n--- Data quality ---")
+    print("\n--- Data quality ---")
     print("Missing values per column:")
     print(df.isna().sum().to_string())
     print(f"Duplicate rows: {df.duplicated().sum()}")
